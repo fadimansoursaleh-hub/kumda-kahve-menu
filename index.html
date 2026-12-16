@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kumda Kahve Cafe — Menu</title>
+<meta name="description" content="Kumda Kahve Cafe, Lefkoşa — Turkish coffee brewed on sand. Menu, hours, directions.">
+<meta name="theme-color" content="#2b1a12">
+<script>
+  // No-flash theme + language before first paint
+  (function () {
+    try {
+      var t = localStorage.getItem("kumda_theme");
+      if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches))
+        document.documentElement.dataset.theme = "dark";
+      var l = localStorage.getItem("kumda_lang");
+      if (l) { document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr"; }
+    } catch (e) {}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="styles.css?v=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-top">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="tr">TR</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="ar">عر</button>
+    </div>
+    <button type="button" id="themeBtn" class="theme-btn" aria-label="Dark mode">🌙</button>
+  </div>
+
+  <div class="cezve" aria-hidden="true">
+    <svg viewBox="0 0 120 110" fill="none">
+      <path d="M38 38 L82 38 L76 84 Q60 92 44 84 Z" fill="currentColor" opacity=".92"/>
+      <path d="M82 44 L104 30" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cx="60" cy="38" rx="22" ry="5" fill="#3a2113"/>
+      <path d="M50 26 q4 -8 0 -14 M62 28 q4 -8 0 -14 M74 26 q4 -8 0 -14" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      <path d="M18 96 Q60 82 102 96 Q60 106 18 96Z" fill="currentColor" opacity=".35"/>
+    </svg>
+  </div>
+
+  <h1>Kumda Kahve</h1>
+  <p class="hero-sub" data-i18n="tagline">Turkish coffee, brewed slowly on hot sand</p>
+
+  <div class="hero-meta">
+    <span class="pill">⭐ <b id="ratingVal">4.7</b> · <span id="reviewVal">818</span> <span data-i18n="reviews">reviews</span></span>
+    <span class="pill" id="openPill"><span class="dot"></span><span id="openText"></span></span>
+  </div>
+
+  <div class="hero-actions">
+    <a class="btn btn-primary" id="callBtn" href="#">📞 <span data-i18n="call">Call</span></a>
+    <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+    <a class="btn btn-ghost" id="dirBtn" href="#" target="_blank" rel="noopener">📍 <span data-i18n="directions">Directions</span></a>
+  </div>
+</header>
+
+<p class="demo-note" id="demoNote" hidden></p>
+
+<nav class="chips" id="chips" aria-label="Menu categories"></nav>
+
+<main id="menu" class="menu"></main>
+
+<footer class="footer">
+  <h2 data-i18n="visit">Visit us</h2>
+  <p id="addrLine"></p>
+  <p>🕗 <span data-i18n="hours">Open daily</span> 08:00 – 00:30</p>
+  <p id="phoneLine"></p>
+  <div class="footer-links">
+    <a id="igLink" href="#" target="_blank" rel="noopener">Instagram</a>
+    <a id="fbLink" href="#" target="_blank" rel="noopener">Facebook</a>
+    <a id="mapsLink" href="#" target="_blank" rel="noopener">Google Maps</a>
+  </div>
+  <p class="footer-small">Kumda Kahve Cafe · Lefkoşa</p>
+</footer>
+
+<script src="config.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
