@@ -14,6 +14,9 @@ window.CAFE_CONFIG = {
   instagram: "kumda.kahve.kafe",
   facebook: "kumda.kahve.cafe",
   address: "M. Asım Efendi Sk, Lefkoşa 99010",
+  lat: 35.177021,               // Google Maps coordinates
+  lng: 33.363589,
+  mapsQuery: "Kumda Kahve Cafe Nicosia", // place name for Maps search/reviews
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=35.177021,33.363589",
   rating: "4.7",
   reviewCount: "818",

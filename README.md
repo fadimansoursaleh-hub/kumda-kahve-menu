@@ -44,3 +44,7 @@ before printing it for tables.
   Soft Drinks — 87 items total
 - Call, WhatsApp and Google Maps directions buttons
 - No tracking, no cookies, no external images — loads fast on any phone
+
+## Design v3 + Google Maps (2026-12-16)
+- Premium hero with AI-generated illustrative imagery in `images/` (hero.jpg, interior.jpg — atmospheric illustrations, not photos of the actual café; replace with real photos when the owner agrees).
+- "Find us" section: embedded Google Map (keyless embed from `lat`/`lng` in config.js), Open in Google Maps, Directions, and Read reviews buttons. Change coordinates in config.js only.

@@ -8,6 +8,9 @@
       reviews: "reviews", call: "Call", directions: "Directions",
       openNow: "Open now · until 00:30", closedNow: "Closed · opens 08:00",
       visit: "Visit us", hours: "Open daily", popular: "Popular",
+      oldTown: "Old Town", seeMenu: "See menu", findUs: "Find us",
+      findUsSub: "In the walled old town, a few steps from Selimiye Mosque",
+      openMaps: "Open in Google Maps", readReviews: "Read reviews",
       priceNote: "Prices from the café's menu photos — may change; please confirm in café."
     },
     tr: {
@@ -15,6 +18,9 @@
       reviews: "yorum", call: "Ara", directions: "Yol Tarifi",
       openNow: "Şu an açık · 00:30'a kadar", closedNow: "Kapalı · 08:00'de açılır",
       visit: "Bizi ziyaret edin", hours: "Her gün açık", popular: "Popüler",
+      oldTown: "Eski Şehir", seeMenu: "Menüyü gör", findUs: "Bizi bulun",
+      findUsSub: "Sur içindeki eski şehirde, Selimiye Camii'ne birkaç adım",
+      openMaps: "Google Maps'te aç", readReviews: "Yorumları oku",
       priceNote: "Fiyatlar kafenin menü fotoğraflarındandır — değişebilir; lütfen kafede teyit edin."
     },
     ar: {
@@ -22,6 +28,9 @@
       reviews: "تقييم", call: "اتصال", directions: "الاتجاهات",
       openNow: "مفتوح الآن · حتى 00:30", closedNow: "مغلق · يفتح 08:00",
       visit: "زورونا", hours: "مفتوح يوميًا", popular: "الأكثر طلبًا",
+      oldTown: "البلدة القديمة", seeMenu: "شوف المنيو", findUs: "موقعنا",
+      findUsSub: "داخل أسوار البلدة القديمة، على بعد خطوات من جامع السليمية",
+      openMaps: "افتح في خرائط قوقل", readReviews: "اقرأ التقييمات",
       priceNote: "الأسعار من صور منيو الكافيه — قد تتغير؛ يُرجى التأكد في الكافيه."
     }
   };
@@ -114,7 +123,9 @@
         if (e.isIntersecting) {
           var id = e.target.id.replace("cat-", "");
           document.querySelectorAll(".chip").forEach(function (ch) {
-            ch.classList.toggle("active", ch.dataset.cat === id);
+            var on = ch.dataset.cat === id;
+            ch.classList.toggle("active", on);
+            if (on) ch.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
           });
         }
       });
@@ -127,12 +138,24 @@
   document.getElementById("reviewVal").textContent = C.reviewCount;
   document.getElementById("callBtn").href = "tel:" + C.phoneHref;
   document.getElementById("waBtn").href = "https://wa.me/" + C.whatsappNumber;
-  document.getElementById("dirBtn").href = C.mapsUrl;
-  document.getElementById("mapsLink").href = C.mapsUrl;
+  var coords = C.lat + "," + C.lng;
+  var dirUrl = "https://www.google.com/maps/dir/?api=1&destination=" + coords;
+  var placeUrl = "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(C.mapsQuery + " " + coords);
+  document.getElementById("dirBtn").href = dirUrl;
+  document.getElementById("dirBtn2").href = dirUrl;
+  document.getElementById("openMapsBtn").href = placeUrl;
+  document.getElementById("reviewsBtn").href = placeUrl;
+  document.getElementById("ratingPill").href = placeUrl;
+  document.getElementById("mapsLink").href = placeUrl;
+  document.getElementById("mapFrame").src =
+    "https://www.google.com/maps?q=" + coords + "&z=17&output=embed";
+  document.querySelector(".ratingVal2").textContent = C.rating;
+  document.querySelector(".reviewVal2").textContent = C.reviewCount;
   document.getElementById("igLink").href = "https://instagram.com/" + C.instagram;
   document.getElementById("fbLink").href = "https://facebook.com/" + C.facebook;
-  document.getElementById("addrLine").textContent = "📍 " + C.address;
-  document.getElementById("phoneLine").textContent = "📞 " + C.phoneDisplay;
+  document.getElementById("addrLine").textContent = C.address;
+  document.getElementById("phoneLine").textContent = C.phoneDisplay;
 
   // Language switch
   document.querySelectorAll(".lang-switch button").forEach(function (b) {
