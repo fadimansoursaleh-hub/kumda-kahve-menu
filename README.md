@@ -11,7 +11,7 @@ Vanilla HTML/CSS/JS — no build step. Open `index.html` or host the folder as-i
   (2026-12-16). Where photos conflicted, the expanded/newer list was used
   (flavored Turkish coffee €1.90 list, sand coffee €2.20 list, TL prices for
   frozen/milkshakes/iced/lemonades). Mixed € / ₺ prices are as printed.
-  The site shows a small "prices may change" note in TR/EN/AR.
+  The site shows a small "prices may change" note in all 5 languages.
 
 ## Editing — one file: `config.js`
 Everything editable lives in **`config.js`**:
@@ -48,3 +48,17 @@ before printing it for tables.
 ## Design v3 + Google Maps (2026-12-16)
 - Premium hero with AI-generated illustrative imagery in `images/` (hero.jpg, interior.jpg — atmospheric illustrations, not photos of the actual café; replace with real photos when the owner agrees).
 - "Find us" section: embedded Google Map (keyless embed from `lat`/`lng` in config.js), Open in Google Maps, Directions, and Read reviews buttons. Change coordinates in config.js only.
+
+## Features (v4)
+- **5 languages:** TR / EN / AR / EL (Greek) / RU — full menu + UI, saved choice,
+  browser-language detection, RTL for Arabic.
+- **Logo + sticky top bar + floating back-to-top button** (logo emblem) so
+  customers at the page bottom return to the top in one tap.
+- **Cart + WhatsApp order:** add items with quantity steppers, floating cart
+  button with count and totals, cart drawer with editable quantities, then
+  name + table number (+ optional note) and "Send order via WhatsApp" opens
+  `wa.me/<whatsappNumber>` with the full order prefilled. "Copy order"
+  fallback included. Mixed € / ₺ totals are shown separately, never converted.
+  Cart persists in the customer's browser (localStorage).
+  Note: WhatsApp-enablement of the café number is unconfirmed — verify with
+  the owner before relying on orders.

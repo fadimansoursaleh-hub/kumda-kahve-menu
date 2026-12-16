@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="preload" as="image" href="images/hero.jpg">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -33,15 +33,18 @@
   <div class="steam" aria-hidden="true"><span></span><span></span><span></span></div>
 
   <div class="hero-top">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" data-lang="tr">TR</button>
-      <button type="button" data-lang="en">EN</button>
-      <button type="button" data-lang="ar">عر</button>
-    </div>
-    <button type="button" id="themeBtn" class="theme-btn" aria-label="Dark mode">🌙</button>
+    <label class="lang-wrap"><span aria-hidden="true">🌐</span><select class="lang-select" aria-label="Language">
+      <option value="tr">TR · Türkçe</option>
+      <option value="en">EN · English</option>
+      <option value="ar">عر · العربية</option>
+      <option value="el">EL · Ελληνικά</option>
+      <option value="ru">RU · Русский</option>
+    </select></label>
+    <button type="button" class="theme-btn" aria-label="Dark mode">🌙</button>
   </div>
 
   <div class="hero-inner">
+    <div class="hero-logo"><svg class="logo-svg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2b1a12"/><circle cx="32" cy="32" r="28.5" fill="none" stroke="#d9a441" stroke-width="1.6"/><path d="M27 14c-2 3 2 4 0 7M34 13c-2 3 2 4 0 7" fill="none" stroke="#f2cd93" stroke-width="2" stroke-linecap="round"/><path d="M20 27h17l-2.2 15.5a4 4 0 0 1-4 3.5h-4.6a4 4 0 0 1-4-3.5L20 27z" fill="#b46a32"/><path d="M20 27h17l-.6 4H20.6L20 27z" fill="#d9a441"/><path d="M36.5 29.5 49 21.5" stroke="#d9a441" stroke-width="3.4" stroke-linecap="round"/><path d="M16 50c5-2.6 10 1.6 16 0s11 2.6 16 0" fill="none" stroke="#d9a441" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="53.5" r="1.1" fill="#f2cd93"/><circle cx="33" cy="54.5" r="1.1" fill="#f2cd93"/><circle cx="42" cy="53.5" r="1.1" fill="#f2cd93"/></svg></div>
     <p class="hero-eyebrow">☕ Lefkoşa · <span data-i18n="oldTown">Old Town</span></p>
     <h1>Kumda<br>Kahve</h1>
     <div class="ornament" aria-hidden="true"><span></span>◆<span></span></div>
@@ -61,6 +64,23 @@
   </div>
   <div class="hero-wave" aria-hidden="true"></div>
 </header>
+
+<div class="topbar" id="topbar">
+  <button type="button" class="topbar-brand" id="topbarBrand" aria-label="Kumda Kahve — back to top">
+    <svg class="logo-svg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2b1a12"/><circle cx="32" cy="32" r="28.5" fill="none" stroke="#d9a441" stroke-width="1.6"/><path d="M27 14c-2 3 2 4 0 7M34 13c-2 3 2 4 0 7" fill="none" stroke="#f2cd93" stroke-width="2" stroke-linecap="round"/><path d="M20 27h17l-2.2 15.5a4 4 0 0 1-4 3.5h-4.6a4 4 0 0 1-4-3.5L20 27z" fill="#b46a32"/><path d="M20 27h17l-.6 4H20.6L20 27z" fill="#d9a441"/><path d="M36.5 29.5 49 21.5" stroke="#d9a441" stroke-width="3.4" stroke-linecap="round"/><path d="M16 50c5-2.6 10 1.6 16 0s11 2.6 16 0" fill="none" stroke="#d9a441" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="53.5" r="1.1" fill="#f2cd93"/><circle cx="33" cy="54.5" r="1.1" fill="#f2cd93"/><circle cx="42" cy="53.5" r="1.1" fill="#f2cd93"/></svg><span>Kumda Kahve</span>
+  </button>
+  <div class="topbar-tools">
+    <label class="lang-wrap"><span aria-hidden="true">🌐</span><select class="lang-select" aria-label="Language">
+      <option value="tr">TR · Türkçe</option>
+      <option value="en">EN · English</option>
+      <option value="ar">عر · العربية</option>
+      <option value="el">EL · Ελληνικά</option>
+      <option value="ru">RU · Русский</option>
+    </select></label>
+    <button type="button" class="theme-btn theme-btn-dark" aria-label="Dark mode">🌙</button>
+  </div>
+</div>
+
 
 <p class="demo-note" id="demoNote" hidden></p>
 
@@ -98,6 +118,7 @@
 
 <footer class="footer">
   <div class="ornament" aria-hidden="true"><span></span>◆<span></span></div>
+  <div class="footer-logo"><svg class="logo-svg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2b1a12"/><circle cx="32" cy="32" r="28.5" fill="none" stroke="#d9a441" stroke-width="1.6"/><path d="M27 14c-2 3 2 4 0 7M34 13c-2 3 2 4 0 7" fill="none" stroke="#f2cd93" stroke-width="2" stroke-linecap="round"/><path d="M20 27h17l-2.2 15.5a4 4 0 0 1-4 3.5h-4.6a4 4 0 0 1-4-3.5L20 27z" fill="#b46a32"/><path d="M20 27h17l-.6 4H20.6L20 27z" fill="#d9a441"/><path d="M36.5 29.5 49 21.5" stroke="#d9a441" stroke-width="3.4" stroke-linecap="round"/><path d="M16 50c5-2.6 10 1.6 16 0s11 2.6 16 0" fill="none" stroke="#d9a441" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="53.5" r="1.1" fill="#f2cd93"/><circle cx="33" cy="54.5" r="1.1" fill="#f2cd93"/><circle cx="42" cy="53.5" r="1.1" fill="#f2cd93"/></svg></div>
   <p class="footer-name">Kumda Kahve Cafe</p>
   <p class="footer-small">Lefkoşa · 08:00 – 00:30</p>
   <div class="footer-links">
@@ -107,7 +128,51 @@
   </div>
 </footer>
 
-<script src="config.js?v=3"></script>
-<script src="app.js?v=3"></script>
+
+<button type="button" id="backTop" class="back-top" aria-label="Back to top"><svg class="logo-svg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2b1a12"/><circle cx="32" cy="32" r="28.5" fill="none" stroke="#d9a441" stroke-width="1.6"/><path d="M27 14c-2 3 2 4 0 7M34 13c-2 3 2 4 0 7" fill="none" stroke="#f2cd93" stroke-width="2" stroke-linecap="round"/><path d="M20 27h17l-2.2 15.5a4 4 0 0 1-4 3.5h-4.6a4 4 0 0 1-4-3.5L20 27z" fill="#b46a32"/><path d="M20 27h17l-.6 4H20.6L20 27z" fill="#d9a441"/><path d="M36.5 29.5 49 21.5" stroke="#d9a441" stroke-width="3.4" stroke-linecap="round"/><path d="M16 50c5-2.6 10 1.6 16 0s11 2.6 16 0" fill="none" stroke="#d9a441" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="53.5" r="1.1" fill="#f2cd93"/><circle cx="33" cy="54.5" r="1.1" fill="#f2cd93"/><circle cx="42" cy="53.5" r="1.1" fill="#f2cd93"/></svg><span class="back-top-arrow" aria-hidden="true">↑</span></button>
+
+<button type="button" id="cartFab" class="cart-fab" hidden>
+  <span class="cart-fab-icon" aria-hidden="true">🧺</span>
+  <span class="cart-fab-count" id="cartFabCount">0</span>
+  <span class="cart-fab-label" data-i18n="viewCart">View cart</span>
+  <span class="cart-fab-total" id="cartFabTotal"></span>
+</button>
+
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="cart-drawer" id="cartDrawer" hidden aria-label="Cart">
+  <div class="drawer-head">
+    <h2>🧺 <span data-i18n="yourOrder">Your order</span></h2>
+    <button type="button" id="drawerClose" class="drawer-close" aria-label="Close">✕</button>
+  </div>
+  <div class="drawer-body">
+    <div id="cartEmpty" class="cart-empty" data-i18n="emptyCart">Your cart is empty</div>
+    <div id="cartList"></div>
+    <div id="cartTotals" class="cart-totals"></div>
+    <form id="orderForm" class="order-form" novalidate>
+      <label><span data-i18n="name">Your name</span> *
+        <input id="ordName" type="text" autocomplete="name" data-i18n-ph="namePh" placeholder="e.g. Fadi">
+      </label>
+      <label><span data-i18n="table">Table number</span> *
+        <input id="ordTable" type="text" inputmode="numeric" data-i18n-ph="tablePh" placeholder="e.g. 5">
+      </label>
+      <label><span data-i18n="note">Note (optional)</span>
+        <input id="ordNote" type="text" data-i18n-ph="notePh" placeholder="Sugar / no sugar...">
+      </label>
+      <p class="form-error" id="formError" hidden></p>
+      <button type="submit" class="btn btn-wa btn-block" id="sendOrderBtn">💬 <span data-i18n="sendWhatsApp">Send order via WhatsApp</span></button>
+      <button type="button" class="btn btn-glass btn-glass-dark btn-block" id="copyOrderBtn">📋 <span data-i18n="copyOrder">Copy order</span></button>
+      <p class="wa-note" data-i18n="waNote">Your order is sent via WhatsApp to the café.</p>
+    </form>
+    <div id="orderSent" class="order-sent" hidden>
+      <div class="order-sent-icon" aria-hidden="true">✅</div>
+      <h3 data-i18n="orderSent">Order ready!</h3>
+      <p data-i18n="orderSentSub">Send it in WhatsApp to complete your order.</p>
+      <button type="button" class="btn btn-primary btn-block" id="clearCartBtn" data-i18n="clearCart">Clear cart</button>
+    </div>
+  </div>
+</aside>
+
+<script src="config.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
