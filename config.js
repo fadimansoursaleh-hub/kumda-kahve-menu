@@ -23,6 +23,10 @@ window.CAFE_CONFIG = {
   openHour: 8,                  // opens 08:00
   closeHour: 0,                 // closes 00:30 (after midnight)
   closeMinute: 30,
+  // Owner panel (hidden): SHA-256 hash only, never the password itself.
+  // Default demo password is documented in README — Fadi must change it.
+  ownerPasswordHash: "db890f779b65991bb797ca740b931471aca19a8f6fa0fff8fa49425574c1e99b",
+  fadiWhatsApp: "", // Fadi: put your WhatsApp digits here for owner "send changes"
 
   // ---- MENU -------------------------------------------------
   categories: [
@@ -44,11 +48,11 @@ window.CAFE_CONFIG = {
     { cat: "sand", price: "€2.20", popular: true, tr: "Orta Kavrulmuş Kumda Kahve", en: "Medium Roasted", ar: "تحميص متوسط", el: "Μέτριο καβούρδισμα", ru: "Средняя обжарка" },
     { cat: "sand", price: "€2.20", tr: "Çift Kavrulmuş Kumda Kahve", en: "Double Roasted", ar: "تحميص مزدوج", el: "Διπλό καβούρδισμα", ru: "Двойная обжарка" },
     { cat: "sand", price: "€2.20", tr: "Ekstra Kavrulmuş Kumda Kahve", en: "Extra Roasted", ar: "تحميص إضافي", el: "Έξτρα καβούρδισμα", ru: "Экстра-обжарка" },
-    { cat: "sand", price: "€2.20", tr: "Özel Kavrulmuş Kumda Kahve", en: "Special Roasted", ar: "تحميص خاص", el: "Ειδικό καβούρδισμα", ru: "Особая обжарка" },
+    { cat: "sand", price: "€2.20", popular: true, tr: "Özel Kavrulmuş Kumda Kahve", en: "Special Roasted", ar: "تحميص خاص", el: "Ειδικό καβούρδισμα", ru: "Особая обжарка" },
     { cat: "sand", price: "€2.20", tr: "Süvari Kahvesi", en: "Suvari Coffee", ar: "قهوة سوفاري", el: "Καφές Σουβαρί", ru: "Кофе Сувари" },
 
     // flavored
-    { cat: "flavored", price: "€1.90", tr: "Kakuleli Türk Kahvesi", en: "Kakule Turkish Coffee", ar: "قهوة تركية بالهيل", el: "Τουρκικός καφές με κάρδαμο", ru: "Турецкий кофе с кардамоном" },
+    { cat: "flavored", price: "€1.90", popular: true, tr: "Kakuleli Türk Kahvesi", en: "Kakule Turkish Coffee", ar: "قهوة تركية بالهيل", el: "Τουρκικός καφές με κάρδαμο", ru: "Турецкий кофе с кардамоном" },
     { cat: "flavored", price: "€1.90", tr: "Menengiç Türk Kahvesi", en: "Menengic Turkish Coffee", ar: "قهوة تركية مننغيتش", el: "Τουρκικός καφές με μενενγκίτς", ru: "Турецкий кофе с менентичем" },
     { cat: "flavored", price: "€1.90", popular: true, tr: "Osmanlı Dibek Kahvesi", en: "Ottoman Dibek Turkish Coffee", ar: "قهوة عثمانية ديبك", el: "Οθωμανικός καφές Dibek", ru: "Османский кофе дибек" },
     { cat: "flavored", price: "€1.90", tr: "Damla Sakızlı Türk Kahvesi", en: "Mastic Gum Turkish Coffee", ar: "قهوة تركية بالمستكة", el: "Τουρκικός καφές με μαστίχα", ru: "Турецкий кофе с мастикой" },
@@ -87,7 +91,7 @@ window.CAFE_CONFIG = {
     // iced
     { cat: "iced", price: "175 ₺", tr: "Iced Americano", en: "Iced Americano", ar: "آيس أمريكانو", el: "Παγωμένο αμερικάνο", ru: "Айс-американо" },
     { cat: "iced", price: "200 ₺", tr: "Iced Cappuccino", en: "Iced Cappuccino", ar: "آيس كابتشينو", el: "Παγωμένο καπουτσίνο", ru: "Айс-капучино" },
-    { cat: "iced", price: "200 ₺", tr: "Iced Latte", en: "Iced Latte", ar: "آيس لاتيه", el: "Παγωμένο λάτε", ru: "Айс-латте" },
+    { cat: "iced", price: "200 ₺", popular: true, tr: "Iced Latte", en: "Iced Latte", ar: "آيس لاتيه", el: "Παγωμένο λάτε", ru: "Айс-латте" },
     { cat: "iced", price: "215 ₺", tr: "Aromalı Iced Latte", en: "Iced Latte Flavored", ar: "آيس لاتيه منكّه", el: "Αρωματικό παγωμένο λάτε", ru: "Ароматизированный айс-латте", dtr: "Karamel, fındık, vanilya, çikolata", den: "Caramel, hazelnut, vanilla, chocolate", dar: "كراميل، بندق، فانيليا، شوكولاتة", del: "Καραμέλα, φουντούκι, βανίλια, σοκολάτα", dru: "Карамель, фундук, ваниль, шоколад" },
     { cat: "iced", price: "215 ₺", tr: "Iced Mocha", en: "Iced Mocha", ar: "آيس موكا", el: "Παγωμένη μόκα", ru: "Айс-мока" },
     { cat: "iced", price: "200 ₺", tr: "Iced Macchiato", en: "Iced Macchiato", ar: "آيس ماكياتو", el: "Παγωμένο μακιάτο", ru: "Айс-макиато" },
@@ -100,7 +104,7 @@ window.CAFE_CONFIG = {
 
     // frozen
     { cat: "frozen", price: "195 ₺", tr: "Karadut Frozen", en: "Black Mulberry Frozen", ar: "فروزن التوت الأسود", el: "Φρόζεν μαύρης μουριάς", ru: "Фроузен чёрная шелковица" },
-    { cat: "frozen", price: "195 ₺", tr: "Çilekli Frozen", en: "Strawberry Frozen", ar: "فروزن الفراولة", el: "Φρόζεν φράουλας", ru: "Фроузен клубника" },
+    { cat: "frozen", price: "195 ₺", popular: true, tr: "Çilekli Frozen", en: "Strawberry Frozen", ar: "فروزن الفراولة", el: "Φρόζεν φράουλας", ru: "Фроузен клубника" },
     { cat: "frozen", price: "195 ₺", tr: "Frambuazlı Frozen", en: "Raspberry Frozen", ar: "فروزن توت العليق", el: "Φρόζεν σμέουρου", ru: "Фроузен малина" },
     { cat: "frozen", price: "195 ₺", tr: "Yabanmersinli Frozen", en: "Blueberry Frozen", ar: "فروزن التوت الأزرق", el: "Φρόζεν μύρτιλου", ru: "Фроузен черника" },
     { cat: "frozen", price: "195 ₺", tr: "Karpuzlu Frozen", en: "Watermelon Frozen", ar: "فروزن البطيخ", el: "Φρόζεν καρπουζιού", ru: "Фроузен арбуз" },
@@ -120,7 +124,7 @@ window.CAFE_CONFIG = {
     { cat: "milkshakes", price: "250 ₺", tr: "Dondurmalı Milkshake", en: "Milkshake with Ice Cream", ar: "ميلك شيك مع آيس كريم", el: "Μιλκσέικ με παγωτό", ru: "Молочный коктейль с мороженым" },
 
     // lemonades
-    { cat: "lemonades", price: "150 ₺", tr: "Limonata", en: "Lemonade", ar: "ليموناضة", el: "Λεμονάδα", ru: "Лимонад" },
+    { cat: "lemonades", price: "150 ₺", popular: true, tr: "Limonata", en: "Lemonade", ar: "ليموناضة", el: "Λεμονάδα", ru: "Лимонад" },
     { cat: "lemonades", price: "195 ₺", tr: "Naneli Limonata", en: "Mint Lemonade", ar: "ليموناضة بالنعناع", el: "Λεμονάδα με μέντα", ru: "Лимонад с мятой" },
     { cat: "lemonades", price: "195 ₺", tr: "Fesleğenli Limonata", en: "Basil Lemonade", ar: "ليموناضة بالريحان", el: "Λεμονάδα με βασιλικό", ru: "Лимонад с базиликом" },
     { cat: "lemonades", price: "195 ₺", tr: "Çilekli Limonata", en: "Strawberry Lemonade", ar: "ليموناضة بالفراولة", el: "Λεμονάδα φράουλας", ru: "Клубничный лимонад" },

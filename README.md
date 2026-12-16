@@ -62,3 +62,36 @@ before printing it for tables.
   Cart persists in the customer's browser (localStorage).
   Note: WhatsApp-enablement of the café number is unconfirmed — verify with
   the owner before relying on orders.
+
+## Features (v5)
+- **Menu search:** sticky search box filters all 87 items live, matching names
+  in all 5 languages + Turkish originals and category names; clear button and
+  a localized "no results" message. Category chips clear the search.
+- **Popular badge / filter:** items with `popular: true` in config.js show a
+  ★ "Popular / الأكثر طلبًا" badge; the ★ chip at the start of the chip row
+  filters to popular items only. Starter set: Medium + Special Roasted,
+  Kakule, Ottoman Dibek, Iced Latte, Strawberry Frozen, Lemonade.
+- **Hidden owner panel:** open by 5 taps or long-press on the footer logo
+  (or the tiny footer dot), or add `?owner` to the URL. Nothing is visible to
+  normal customers. Password-protected (see below). The owner can edit any
+  price, mark items unavailable/sold-out temporarily, toggle popular flags,
+  and open/close ordering (checkout disabled with a localized message).
+
+### Owner password — Fadi, change this
+- **Default demo password: `kumda2026`** — change it before handing over.
+- Only its SHA-256 hash is stored (`ownerPasswordHash` in config.js).
+  To set a new password, hash it and paste the hash into config.js, e.g.
+  on Linux/macOS: `printf 'NEW_PASSWORD' | sha256sum`
+- **Forgot password:** there is deliberately no self-reset. The panel tells
+  the owner that recovery is verified through Fadi; Fadi resets it by putting
+  a new hash in config.js after verifying the owner himself.
+
+### Owner panel limit (important, honest)
+This is a static site with no backend. Owner edits are saved in that
+device/browser's localStorage only — they do **not** reach other customers'
+phones. The panel therefore includes **"Send changes to Fadi"** (WhatsApp
+message listing every change; set `fadiWhatsApp` in config.js to Fadi's
+number — until then it copies the message) and **"Export config"**
+(downloads/copies an overrides snippet). Fadi then applies the changes
+permanently in config.js and republishes. A real multi-device owner panel
+would need a backend/database.

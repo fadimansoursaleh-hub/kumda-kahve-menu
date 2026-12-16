@@ -22,7 +22,10 @@
       orderSent: "Order ready!", orderSentSub: "Send it in WhatsApp to complete your order.",
       required: "Please enter your name and table number.",
       waNote: "Your order is sent via WhatsApp to the café.",
-      backTop: "Back to top", msgOrder: "New order"
+      backTop: "Back to top", msgOrder: "New order",
+      searchPh: "Search the menu…", clearSearch: "Clear search",
+      noResults: "No items match your search.", soldOut: "Sold out",
+      orderingClosed: "Ordering is temporarily closed — please order in the café."
     },
     tr: {
       tagline: "Kızgın kumda, yavaş yavaş pişen Türk kahvesi",
@@ -43,7 +46,10 @@
       orderSent: "Sipariş hazır!", orderSentSub: "Tamamlamak için WhatsApp'ta gönderin.",
       required: "Lütfen adınızı ve masa numaranızı girin.",
       waNote: "Siparişiniz kafeye WhatsApp üzerinden gönderilir.",
-      backTop: "Yukarı çık", msgOrder: "Yeni sipariş"
+      backTop: "Yukarı çık", msgOrder: "Yeni sipariş",
+      searchPh: "Menüde ara…", clearSearch: "Aramayı temizle",
+      noResults: "Aramanızla eşleşen ürün yok.", soldOut: "Tükendi",
+      orderingClosed: "Sipariş geçici olarak kapalı — lütfen kafede sipariş verin."
     },
     ar: {
       tagline: "قهوة تركية تُحضّر ببطء على رمل ساخن",
@@ -64,7 +70,10 @@
       orderSent: "الطلب جاهز!", orderSentSub: "أرسله في واتساب لإتمام طلبك.",
       required: "اكتب اسمك ورقم طاولتك.",
       waNote: "يُرسل طلبك عبر واتساب إلى الكافيه.",
-      backTop: "ارجع للأعلى", msgOrder: "طلب جديد"
+      backTop: "ارجع للأعلى", msgOrder: "طلب جديد",
+      searchPh: "ابحث في المنيو…", clearSearch: "امسح البحث",
+      noResults: "ما فيه أصناف تطابق بحثك.", soldOut: "نفدت الكمية",
+      orderingClosed: "الطلب مغلق مؤقتًا — اطلب من الكافيه مباشرة."
     },
     el: {
       tagline: "Τουρκικός καφές, αργά ψημένος σε καυτή άμμο",
@@ -85,7 +94,10 @@
       orderSent: "Η παραγγελία είναι έτοιμη!", orderSentSub: "Στείλτε την στο WhatsApp για ολοκλήρωση.",
       required: "Γράψτε το όνομά σας και τον αριθμό τραπεζιού.",
       waNote: "Η παραγγελία σας στέλνεται μέσω WhatsApp στο καφέ.",
-      backTop: "Επιστροφή επάνω", msgOrder: "Νέα παραγγελία"
+      backTop: "Επιστροφή επάνω", msgOrder: "Νέα παραγγελία",
+      searchPh: "Αναζήτηση στο μενού…", clearSearch: "Καθαρισμός αναζήτησης",
+      noResults: "Κανένα είδος δεν ταιριάζει με την αναζήτησή σας.", soldOut: "Εξαντλήθηκε",
+      orderingClosed: "Οι παραγγελίες είναι προσωρινά κλειστές — παραγγείλτε στο καφέ."
     },
     ru: {
       tagline: "Турецкий кофе, медленно сваренный на горячем песке",
@@ -106,7 +118,10 @@
       orderSent: "Заказ готов!", orderSentSub: "Отправьте его в WhatsApp, чтобы завершить заказ.",
       required: "Укажите имя и номер столика.",
       waNote: "Ваш заказ отправляется в кафе через WhatsApp.",
-      backTop: "Наверх", msgOrder: "Новый заказ"
+      backTop: "Наверх", msgOrder: "Новый заказ",
+      searchPh: "Поиск по меню…", clearSearch: "Очистить поиск",
+      noResults: "Ничего не найдено по вашему запросу.", soldOut: "Закончилось",
+      orderingClosed: "Заказы временно закрыты — закажите в кафе."
     }
   };
 
@@ -127,6 +142,30 @@
     });
   }
 
+  // ---------- Owner overrides (localStorage, layered over config.js) ----------
+  var overrides = { prices: {}, unavailable: {}, popular: {}, orderingOpen: true };
+  try {
+    var ov = JSON.parse(localStorage.getItem("kumda_owner_overrides") || "{}");
+    if (ov && typeof ov === "object") {
+      overrides.prices = ov.prices || {};
+      overrides.unavailable = ov.unavailable || {};
+      overrides.popular = ov.popular || {};
+      overrides.orderingOpen = ov.orderingOpen !== false;
+    }
+  } catch (e) {}
+  function saveOverrides() {
+    try { localStorage.setItem("kumda_owner_overrides", JSON.stringify(overrides)); } catch (e) {}
+  }
+  function effPrice(idx) {
+    return overrides.prices[idx] != null && String(overrides.prices[idx]).trim()
+      ? String(overrides.prices[idx]).trim() : C.items[idx].price;
+  }
+  function effPopular(idx) {
+    return overrides.popular[idx] != null ? !!overrides.popular[idx] : !!C.items[idx].popular;
+  }
+  function effUnavailable(idx) { return !!overrides.unavailable[idx]; }
+  function orderingOpen() { return overrides.orderingOpen !== false; }
+
   // ---------- Cart ----------
   // cart: { itemIndex: qty }, persisted in localStorage.
   var cart = {};
@@ -134,7 +173,7 @@
     var raw = JSON.parse(localStorage.getItem("kumda_cart") || "{}");
     Object.keys(raw).forEach(function (k) {
       var i = parseInt(k, 10), q = parseInt(raw[k], 10);
-      if (C.items[i] && q > 0) cart[i] = Math.min(q, 99);
+      if (C.items[i] && q > 0 && !effUnavailable(i)) cart[i] = Math.min(q, 99);
     });
   } catch (e) { cart = {}; }
 
@@ -155,7 +194,7 @@
   function cartTotals() {
     var totals = { EUR: 0, TRY: 0 };
     Object.keys(cart).forEach(function (k) {
-      var pp = parsePrice(C.items[k].price);
+      var pp = parsePrice(effPrice(k));
       totals[pp.cur] += pp.amount * cart[k];
     });
     return totals;
@@ -167,6 +206,7 @@
     return parts.join(" + ");
   }
   function setQty(i, q) {
+    if (q > 0 && effUnavailable(i)) q = 0;
     if (q <= 0) delete cart[i]; else cart[i] = Math.min(q, 99);
     saveCart();
     renderMenuControls();
@@ -186,6 +226,7 @@
   }
 
   function stepperHtml(i) {
+    if (effUnavailable(i)) return '<span class="sold-out">' + esc(t().soldOut) + "</span>";
     var q = cart[i] || 0;
     if (!q) return '<button type="button" class="add-btn" data-add="' + i + '">＋ ' + esc(t().add) + "</button>";
     return '<div class="stepper"><button type="button" data-dec="' + i + '" aria-label="-">−</button>' +
@@ -196,6 +237,79 @@
     document.querySelectorAll("[data-controls]").forEach(function (el) {
       el.innerHTML = stepperHtml(parseInt(el.dataset.controls, 10));
     });
+  }
+
+
+  // ---------- Search + menu rendering ----------
+  var searchQuery = "";
+  var popularOnly = false;
+  function normText(x) {
+    return String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/ı/g, "i").replace(/\s+/g, " ").trim();
+  }
+  function itemMatches(idx) {
+    if (popularOnly && !effPopular(idx)) return false;
+    var q = normText(searchQuery);
+    if (!q) return true;
+    var i = C.items[idx];
+    var cat = C.categories.filter(function (c) { return c.id === i.cat; })[0] || {};
+    var hay = [i.tr, i.en, i.ar, i.el, i.ru, i.dtr, i.den, i.dar, i.del, i.dru,
+      cat.tr, cat.en, cat.ar, cat.el, cat.ru].map(normText).join(" | ");
+    return q.split(" ").every(function (w) { return hay.indexOf(w) >= 0; });
+  }
+  function renderChips() {
+    document.getElementById("chips").innerHTML =
+      '<button type="button" class="chip chip-popular' + (popularOnly ? " active" : "") +
+      '" data-popular="1">★ ' + esc(t().popular) + "</button>" +
+      C.categories.map(function (c) {
+        return '<button type="button" class="chip" data-cat="' + c.id + '">' +
+          c.icon + " " + esc(c[lang] || c.en) + "</button>";
+      }).join("");
+    document.querySelectorAll(".chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        if (chip.dataset.popular) {
+          popularOnly = !popularOnly;
+          renderChips(); renderMenu();
+          document.getElementById("menu").scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+        searchQuery = ""; popularOnly = false;
+        var inp = document.getElementById("menuSearch");
+        if (inp) inp.value = "";
+        document.getElementById("searchClear").hidden = true;
+        renderChips(); renderMenu();
+        var el = document.getElementById("cat-" + chip.dataset.cat);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  }
+  function renderMenu() {
+    var any = false;
+    var html = C.categories.map(function (c) {
+      var rows = C.items.map(function (i, idx) { return { i: i, idx: idx }; })
+        .filter(function (x) { return x.i.cat === c.id && itemMatches(x.idx); });
+      if (!rows.length) return "";
+      any = true;
+      var items = rows.map(function (x) {
+        var i = x.i, un = effUnavailable(x.idx);
+        var name = i[lang] || i.en, desc = i["d" + lang] || "";
+        var trName = lang !== "tr" ? '<div class="item-tr">' + esc(i.tr) + "</div>" : "";
+        return '<article class="item' + (un ? " item-unavailable" : "") + '"><div class="item-top"><div>' +
+          '<div class="item-name">' + esc(name) + "</div>" + trName + "</div>" +
+          '<div class="price">' + esc(effPrice(x.idx)) + "</div></div>" +
+          (desc ? '<p class="item-desc">' + esc(desc) + "</p>" : "") +
+          '<div class="item-foot">' +
+          (effPopular(x.idx) ? '<span class="badge">★ ' + esc(t().popular) + "</span>" : "<span></span>") +
+          '<div class="item-controls" data-controls="' + x.idx + '">' + stepperHtml(x.idx) + "</div>" +
+          "</div></article>";
+      }).join("");
+      return '<section class="cat" id="cat-' + c.id + '">' +
+        '<h2 class="cat-title">' + c.icon + " " + esc(c[lang] || c.en) + "</h2>" +
+        '<div class="items">' + items + "</div></section>";
+    }).join("");
+    document.getElementById("menu").innerHTML = any ? html :
+      '<div class="no-results">🔍<p>' + esc(t().noResults) + "</p></div>";
+    spyChips();
   }
 
   function render() {
@@ -211,44 +325,16 @@
     });
     document.querySelectorAll(".lang-select").forEach(function (sel) { sel.value = lang; });
     document.getElementById("backTop").setAttribute("aria-label", t().backTop);
+    document.getElementById("searchClear").setAttribute("aria-label", t().clearSearch);
+    document.getElementById("menuSearch").setAttribute("aria-label", t().searchPh);
     renderOpen();
 
     var note = document.getElementById("demoNote");
     note.hidden = !C.priceNote;
     note.textContent = t().priceNote;
 
-    document.getElementById("chips").innerHTML = C.categories.map(function (c) {
-      return '<button type="button" class="chip" data-cat="' + c.id + '">' +
-        c.icon + " " + esc(c[lang] || c.en) + "</button>";
-    }).join("");
-
-    document.getElementById("menu").innerHTML = C.categories.map(function (c) {
-      var items = C.items.map(function (i, idx) { return { i: i, idx: idx }; })
-        .filter(function (x) { return x.i.cat === c.id; }).map(function (x) {
-          var i = x.i;
-          var name = i[lang] || i.en, desc = i["d" + lang] || "";
-          var trName = lang !== "tr" ? '<div class="item-tr">' + esc(i.tr) + "</div>" : "";
-          return '<article class="item"><div class="item-top"><div>' +
-            '<div class="item-name">' + esc(name) + "</div>" + trName + "</div>" +
-            '<div class="price">' + esc(i.price) + "</div></div>" +
-            (desc ? '<p class="item-desc">' + esc(desc) + "</p>" : "") +
-            '<div class="item-foot">' +
-            (i.popular ? '<span class="badge">★ ' + esc(t().popular) + "</span>" : "<span></span>") +
-            '<div class="item-controls" data-controls="' + x.idx + '">' + stepperHtml(x.idx) + "</div>" +
-            "</div></article>";
-        }).join("");
-      return '<section class="cat" id="cat-' + c.id + '">' +
-        '<h2 class="cat-title">' + c.icon + " " + esc(c[lang] || c.en) + "</h2>" +
-        '<div class="items">' + items + "</div></section>";
-    }).join("");
-
-    document.querySelectorAll(".chip").forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        var el = document.getElementById("cat-" + chip.dataset.cat);
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-      });
-    });
-    spyChips();
+    renderChips();
+    renderMenu();
     renderCart();
   }
 
@@ -276,16 +362,21 @@
     document.getElementById("cartEmpty").hidden = keys.length > 0;
     document.getElementById("orderForm").hidden = keys.length === 0;
     document.getElementById("cartList").innerHTML = keys.map(function (idx) {
-      var i = C.items[idx], pp = parsePrice(i.price);
+      var i = C.items[idx], pp = parsePrice(effPrice(idx));
       return '<div class="cart-row"><div class="cart-row-main">' +
         '<div class="cart-row-name">' + esc(i[lang] || i.en) + "</div>" +
-        '<div class="cart-row-unit">' + esc(i.price) + "</div></div>" +
+        '<div class="cart-row-unit">' + esc(effPrice(idx)) + "</div></div>" +
         '<div class="stepper stepper-sm"><button type="button" data-dec="' + idx + '" aria-label="-">−</button>' +
         '<span class="stepper-qty">' + cart[idx] + "</span>" +
         '<button type="button" data-inc="' + idx + '" aria-label="+">＋</button></div>' +
         '<div class="cart-row-sum">' + fmt(pp.amount * cart[idx], pp.cur) + "</div>" +
         '<button type="button" class="cart-remove" data-remove="' + idx + '" aria-label="✕">✕</button></div>';
     }).join("");
+    var oc = document.getElementById("orderingClosed");
+    oc.hidden = orderingOpen();
+    oc.textContent = "⏸️ " + t().orderingClosed;
+    document.getElementById("sendOrderBtn").disabled = !orderingOpen();
+    document.getElementById("copyOrderBtn").disabled = !orderingOpen();
     document.getElementById("cartTotals").innerHTML = keys.length ?
       '<div class="total-row"><span>' + esc(t().total) + "</span><b>" +
       esc(totalsText(totals)) + "</b></div>" : "";
@@ -312,7 +403,7 @@
       "👤 " + t().name + ": " + name,
       "🪑 " + t().table + ": " + table, ""];
     Object.keys(cart).map(Number).sort(function (a, b) { return a - b; }).forEach(function (idx) {
-      var i = C.items[idx], pp = parsePrice(i.price);
+      var i = C.items[idx], pp = parsePrice(effPrice(idx));
       lines.push(cart[idx] + " × " + (i[lang] || i.en) + " — " + fmt(pp.amount * cart[idx], pp.cur));
     });
     lines.push("", "💰 " + t().total + ": " + totalsText(cartTotals()));
@@ -320,6 +411,11 @@
     return lines.join("\n");
   }
   function validateOrder() {
+    if (!orderingOpen()) {
+      var e0 = document.getElementById("formError");
+      e0.hidden = false; e0.textContent = t().orderingClosed;
+      return false;
+    }
     var ok = document.getElementById("ordName").value.trim() &&
              document.getElementById("ordTable").value.trim() && cartCount() > 0;
     var err = document.getElementById("formError");
@@ -406,6 +502,19 @@
   document.getElementById("addrLine").textContent = C.address;
   document.getElementById("phoneLine").textContent = C.phoneDisplay;
 
+  // Menu search
+  var searchInput = document.getElementById("menuSearch");
+  var searchClear = document.getElementById("searchClear");
+  searchInput.addEventListener("input", function () {
+    searchQuery = searchInput.value;
+    searchClear.hidden = !searchQuery;
+    renderMenu();
+  });
+  searchClear.addEventListener("click", function () {
+    searchQuery = ""; searchInput.value = ""; searchClear.hidden = true;
+    renderMenu(); searchInput.focus();
+  });
+
   // Language selects (hero + topbar, synced)
   document.querySelectorAll(".lang-select").forEach(function (sel) {
     sel.addEventListener("change", function () {
@@ -446,6 +555,228 @@
   function toTop() { window.scrollTo({ top: 0, behavior: "smooth" }); }
   backTop.addEventListener("click", toTop);
   document.getElementById("topbarBrand").addEventListener("click", toTop);
+
+
+  // ---------- Owner panel (hidden, password) ----------
+  var OT = {
+    en: { title: "Owner panel", pass: "Password", unlock: "Unlock", wrong: "Wrong password.",
+      forgot: "Forgot password?", forgotMsg: "Password recovery is verified through Fadi — contact Fadi to reset it. There is no self-reset.",
+      ordering: "Ordering open", save: "Save changes", saved: "Saved on this device ✓",
+      send: "Send changes to Fadi", exportBtn: "Export config", reset: "Reset all overrides",
+      lock: "Lock panel", price: "Price", available: "Available", popular: "Popular",
+      search: "Search items…", copied: "Copied ✓",
+      note: "Static site: edits apply on this device/browser only, not for all customers. Use “Send changes to Fadi” or “Export config” so Fadi applies them permanently in config.js.",
+      noChanges: "No changes vs config.js yet.", changes: "Owner changes — Kumda Kahve" },
+    ar: { title: "لوحة المالك", pass: "كلمة السر", unlock: "افتح", wrong: "كلمة السر غلط.",
+      forgot: "نسيت كلمة السر؟", forgotMsg: "استعادة كلمة السر تتم بالتحقق عند فادي — تواصل مع فادي لإعادة تعيينها. ما فيه إعادة تعيين ذاتية.",
+      ordering: "الطلب مفتوح", save: "احفظ التغييرات", saved: "انحفظ على هذا الجهاز ✓",
+      send: "أرسل التغييرات لفادي", exportBtn: "تصدير الإعدادات", reset: "امسح كل التعديلات",
+      lock: "اقفل اللوحة", price: "السعر", available: "متوفر", popular: "الأكثر طلبًا",
+      search: "ابحث عن صنف…", copied: "تم النسخ ✓",
+      note: "موقع ثابت: التعديلات تطبق على هذا الجهاز/المتصفح فقط، مو لكل الزبائن. استخدم «أرسل التغييرات لفادي» أو «تصدير الإعدادات» عشان فادي يطبقها نهائيًا في config.js.",
+      noChanges: "ما فيه تغييرات عن config.js بعد.", changes: "تغييرات المالك — Kumda Kahve" },
+    tr: { title: "İşletme paneli", pass: "Şifre", unlock: "Aç", wrong: "Yanlış şifre.",
+      forgot: "Şifrenizi mi unuttunuz?", forgotMsg: "Şifre kurtarma Fadi üzerinden doğrulanır — sıfırlamak için Fadi ile iletişime geçin.",
+      ordering: "Sipariş açık", save: "Değişiklikleri kaydet", saved: "Bu cihazda kaydedildi ✓",
+      send: "Değişiklikleri Fadi'ye gönder", exportBtn: "Yapılandırmayı dışa aktar", reset: "Tüm değişiklikleri sıfırla",
+      lock: "Paneli kilitle", price: "Fiyat", available: "Mevcut", popular: "Popüler",
+      search: "Ürün ara…", copied: "Kopyalandı ✓",
+      note: "Statik site: düzenlemeler yalnızca bu cihazda/tarayıcıda geçerlidir. Kalıcı olması için değişiklikleri Fadi'ye gönderin.",
+      noChanges: "Henüz değişiklik yok.", changes: "İşletme değişiklikleri — Kumda Kahve" }
+  };
+  function ot() { return OT[lang] || OT.en; }
+  var ownerPanel = document.getElementById("ownerPanel");
+  var ownerBackdrop = document.getElementById("ownerBackdrop");
+  var ownerBody = document.getElementById("ownerBody");
+  function ownerUnlocked() {
+    try { return sessionStorage.getItem("kumda_owner_unlocked") === "1"; } catch (e) { return false; }
+  }
+  function sha256Hex(text) {
+    var data = new TextEncoder().encode(text);
+    return crypto.subtle.digest("SHA-256", data).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+    });
+  }
+  function openOwner() {
+    ownerPanel.hidden = false; ownerBackdrop.hidden = false;
+    document.body.classList.add("drawer-open");
+    document.getElementById("ownerTitle").textContent = "🔐 " + ot().title;
+    if (ownerUnlocked()) renderOwnerPanel(); else renderOwnerGate();
+  }
+  function closeOwner() {
+    ownerPanel.hidden = true; ownerBackdrop.hidden = true;
+    document.body.classList.remove("drawer-open");
+  }
+  document.getElementById("ownerClose").addEventListener("click", closeOwner);
+  ownerBackdrop.addEventListener("click", closeOwner);
+
+  function renderOwnerGate() {
+    ownerBody.innerHTML =
+      '<form id="ownerGateForm" class="order-form">' +
+      "<label>" + esc(ot().pass) +
+      '<input id="ownerPass" type="password" autocomplete="current-password"></label>' +
+      '<p class="form-error" id="ownerError" hidden>' + esc(ot().wrong) + "</p>" +
+      '<button type="submit" class="btn btn-primary btn-block">' + esc(ot().unlock) + "</button>" +
+      '<button type="button" class="owner-forgot" id="ownerForgot">' + esc(ot().forgot) + "</button>" +
+      '<p class="owner-note" id="ownerForgotMsg" hidden>' + esc(ot().forgotMsg) + "</p></form>";
+    document.getElementById("ownerForgot").addEventListener("click", function () {
+      document.getElementById("ownerForgotMsg").hidden = false;
+    });
+    document.getElementById("ownerGateForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var val = document.getElementById("ownerPass").value;
+      sha256Hex(val).then(function (hash) {
+        if (hash === C.ownerPasswordHash) {
+          try { sessionStorage.setItem("kumda_owner_unlocked", "1"); } catch (err) {}
+          renderOwnerPanel();
+        } else {
+          document.getElementById("ownerError").hidden = false;
+        }
+      }).catch(function () {
+        document.getElementById("ownerError").hidden = false;
+      });
+    });
+  }
+
+  function diffChanges() {
+    var lines = [];
+    C.items.forEach(function (i, idx) {
+      if (effPrice(idx) !== i.price)
+        lines.push("• " + i.en + " (" + i.tr + "): " + i.price + " → " + effPrice(idx));
+      if (effUnavailable(idx)) lines.push("• " + i.en + ": unavailable / sold out");
+      if (effPopular(idx) !== !!i.popular)
+        lines.push("• " + i.en + ": popular " + (effPopular(idx) ? "ON" : "OFF"));
+    });
+    if (!orderingOpen()) lines.push("• Ordering: CLOSED");
+    return lines;
+  }
+  function changesText() {
+    var lines = diffChanges();
+    return "🧾 " + ot().changes + "\n" + (lines.length ? lines.join("\n") : ot().noChanges);
+  }
+  function exportText() {
+    return "// Kumda Kahve owner overrides — apply permanently in config.js\n" +
+      "// prices: set item price strings; unavailable/popular: item flags; orderingOpen below.\n" +
+      "window.CAFE_OWNER_OVERRIDES = " + JSON.stringify(overrides, null, 2) + ";\n\n" +
+      changesText() + "\n";
+  }
+
+  function renderOwnerPanel(msg) {
+    var rows = C.items.map(function (i, idx) {
+      var cat = C.categories.filter(function (c) { return c.id === i.cat; })[0] || {};
+      return '<div class="owner-row" data-owner-row="' + idx + '" data-search="' +
+        esc(normText(i.en + " " + i.tr + " " + (cat.en || ""))) + '">' +
+        '<div class="owner-row-name">' + esc(i.en) +
+        '<span>' + esc(i.tr) + " · " + esc(cat.en || "") + "</span></div>" +
+        '<label class="owner-price-label">' + esc(ot().price) +
+        '<input class="owner-price" data-idx="' + idx + '" type="text" value="' + esc(effPrice(idx)) + '"></label>' +
+        '<label class="owner-check"><input type="checkbox" class="owner-avail" data-idx="' + idx + '"' +
+        (effUnavailable(idx) ? "" : " checked") + "> " + esc(ot().available) + "</label>" +
+        '<label class="owner-check"><input type="checkbox" class="owner-pop" data-idx="' + idx + '"' +
+        (effPopular(idx) ? " checked" : "") + "> ★ " + esc(ot().popular) + "</label></div>";
+    }).join("");
+    ownerBody.innerHTML =
+      '<p class="owner-note">' + esc(OT.ar.note) + "<br>" + esc(OT.en.note) + "</p>" +
+      (msg ? '<p class="owner-saved">' + esc(msg) + "</p>" : "") +
+      '<label class="owner-ordering"><input type="checkbox" id="ownerOrdering"' +
+      (orderingOpen() ? " checked" : "") + "> " + esc(ot().ordering) + "</label>" +
+      '<div class="search-wrap owner-search"><span class="search-icon" aria-hidden="true">🔍</span>' +
+      '<input id="ownerSearch" type="search" placeholder="' + esc(ot().search) + '"></div>' +
+      '<div class="owner-list">' + rows + "</div>" +
+      '<div class="owner-actions">' +
+      '<button type="button" class="btn btn-primary btn-block" id="ownerSave">' + esc(ot().save) + "</button>" +
+      '<button type="button" class="btn btn-wa btn-block" id="ownerSend">💬 ' + esc(ot().send) + "</button>" +
+      '<button type="button" class="btn btn-glass btn-glass-dark btn-block" id="ownerExport">⬇️ ' + esc(ot().exportBtn) + "</button>" +
+      '<button type="button" class="btn btn-glass btn-glass-dark btn-block" id="ownerReset">' + esc(ot().reset) + "</button>" +
+      '<button type="button" class="owner-forgot" id="ownerLock">🔒 ' + esc(ot().lock) + "</button></div>";
+
+    document.getElementById("ownerSearch").addEventListener("input", function () {
+      var q = normText(this.value);
+      document.querySelectorAll("[data-owner-row]").forEach(function (row) {
+        row.hidden = !!q && row.dataset.search.indexOf(q) < 0;
+      });
+    });
+    document.getElementById("ownerSave").addEventListener("click", function () {
+      var next = { prices: {}, unavailable: {}, popular: {},
+        orderingOpen: document.getElementById("ownerOrdering").checked };
+      document.querySelectorAll(".owner-price").forEach(function (inp) {
+        var idx = inp.dataset.idx, v = inp.value.trim();
+        if (v && v !== C.items[idx].price) next.prices[idx] = v;
+      });
+      document.querySelectorAll(".owner-avail").forEach(function (inp) {
+        if (!inp.checked) next.unavailable[inp.dataset.idx] = true;
+      });
+      document.querySelectorAll(".owner-pop").forEach(function (inp) {
+        var idx = inp.dataset.idx;
+        if (inp.checked !== !!C.items[idx].popular) next.popular[idx] = inp.checked;
+      });
+      overrides = next;
+      saveOverrides();
+      Object.keys(cart).forEach(function (k) { if (effUnavailable(k)) delete cart[k]; });
+      saveCart();
+      render();
+      renderOwnerPanel(ot().saved);
+    });
+    document.getElementById("ownerSend").addEventListener("click", function () {
+      var text = changesText();
+      var num = String(C.fadiWhatsApp || "").replace(/\D/g, "");
+      if (num) {
+        window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(text), "_blank");
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { renderOwnerPanel(ot().copied); });
+      } else { fallbackCopy(text); renderOwnerPanel(ot().copied); }
+    });
+    document.getElementById("ownerExport").addEventListener("click", function () {
+      var text = exportText();
+      if (navigator.clipboard && navigator.clipboard.writeText)
+        navigator.clipboard.writeText(text).catch(function () {});
+      try {
+        var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "kumda-owner-overrides.txt";
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      } catch (e) {}
+      renderOwnerPanel(ot().copied);
+    });
+    document.getElementById("ownerReset").addEventListener("click", function () {
+      overrides = { prices: {}, unavailable: {}, popular: {}, orderingOpen: true };
+      saveOverrides(); render(); renderOwnerPanel(ot().saved);
+    });
+    document.getElementById("ownerLock").addEventListener("click", function () {
+      try { sessionStorage.removeItem("kumda_owner_unlocked"); } catch (e) {}
+      renderOwnerGate();
+    });
+  }
+
+  // Hidden entry: 5 taps or long-press on footer logo / tiny dot, or ?owner
+  (function () {
+    var taps = 0, tapTimer = null, pressTimer = null;
+    function tapped() {
+      taps++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(function () { taps = 0; }, 2000);
+      if (taps >= 5) { taps = 0; openOwner(); }
+    }
+    ["ownerTrigger", "ownerDot"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("click", tapped);
+      el.addEventListener("pointerdown", function () {
+        pressTimer = setTimeout(openOwner, 800);
+      });
+      ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) {
+        el.addEventListener(ev, function () { clearTimeout(pressTimer); });
+      });
+    });
+    try {
+      if (new URLSearchParams(location.search).has("owner")) openOwner();
+    } catch (e) {}
+  })();
+
 
   render();
   setInterval(renderOpen, 60000);

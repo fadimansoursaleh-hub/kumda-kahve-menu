@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="preload" as="image" href="images/hero.jpg">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -84,7 +84,14 @@
 
 <p class="demo-note" id="demoNote" hidden></p>
 
-<nav class="chips" id="chips" aria-label="Menu categories"></nav>
+<div class="menu-tools" id="menuTools">
+  <div class="search-wrap">
+    <span class="search-icon" aria-hidden="true">🔍</span>
+    <input id="menuSearch" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="Search the menu…" aria-label="Search the menu">
+    <button type="button" id="searchClear" class="search-clear" hidden aria-label="Clear search">✕</button>
+  </div>
+  <nav class="chips" id="chips" aria-label="Menu categories"></nav>
+</div>
 
 <main id="menu" class="menu"></main>
 
@@ -118,7 +125,7 @@
 
 <footer class="footer">
   <div class="ornament" aria-hidden="true"><span></span>◆<span></span></div>
-  <div class="footer-logo"><svg class="logo-svg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2b1a12"/><circle cx="32" cy="32" r="28.5" fill="none" stroke="#d9a441" stroke-width="1.6"/><path d="M27 14c-2 3 2 4 0 7M34 13c-2 3 2 4 0 7" fill="none" stroke="#f2cd93" stroke-width="2" stroke-linecap="round"/><path d="M20 27h17l-2.2 15.5a4 4 0 0 1-4 3.5h-4.6a4 4 0 0 1-4-3.5L20 27z" fill="#b46a32"/><path d="M20 27h17l-.6 4H20.6L20 27z" fill="#d9a441"/><path d="M36.5 29.5 49 21.5" stroke="#d9a441" stroke-width="3.4" stroke-linecap="round"/><path d="M16 50c5-2.6 10 1.6 16 0s11 2.6 16 0" fill="none" stroke="#d9a441" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="53.5" r="1.1" fill="#f2cd93"/><circle cx="33" cy="54.5" r="1.1" fill="#f2cd93"/><circle cx="42" cy="53.5" r="1.1" fill="#f2cd93"/></svg></div>
+  <div class="footer-logo" id="ownerTrigger" title=""><svg class="logo-svg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2b1a12"/><circle cx="32" cy="32" r="28.5" fill="none" stroke="#d9a441" stroke-width="1.6"/><path d="M27 14c-2 3 2 4 0 7M34 13c-2 3 2 4 0 7" fill="none" stroke="#f2cd93" stroke-width="2" stroke-linecap="round"/><path d="M20 27h17l-2.2 15.5a4 4 0 0 1-4 3.5h-4.6a4 4 0 0 1-4-3.5L20 27z" fill="#b46a32"/><path d="M20 27h17l-.6 4H20.6L20 27z" fill="#d9a441"/><path d="M36.5 29.5 49 21.5" stroke="#d9a441" stroke-width="3.4" stroke-linecap="round"/><path d="M16 50c5-2.6 10 1.6 16 0s11 2.6 16 0" fill="none" stroke="#d9a441" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="53.5" r="1.1" fill="#f2cd93"/><circle cx="33" cy="54.5" r="1.1" fill="#f2cd93"/><circle cx="42" cy="53.5" r="1.1" fill="#f2cd93"/></svg></div>
   <p class="footer-name">Kumda Kahve Cafe</p>
   <p class="footer-small">Lefkoşa · 08:00 – 00:30</p>
   <div class="footer-links">
@@ -126,6 +133,7 @@
     <a id="fbLink" href="#" target="_blank" rel="noopener">Facebook</a>
     <a id="mapsLink" href="#" target="_blank" rel="noopener">Google Maps</a>
   </div>
+  <button type="button" id="ownerDot" class="owner-dot" tabindex="-1" aria-hidden="true"></button>
 </footer>
 
 
@@ -148,6 +156,7 @@
     <div id="cartEmpty" class="cart-empty" data-i18n="emptyCart">Your cart is empty</div>
     <div id="cartList"></div>
     <div id="cartTotals" class="cart-totals"></div>
+    <p class="ordering-closed" id="orderingClosed" hidden></p>
     <form id="orderForm" class="order-form" novalidate>
       <label><span data-i18n="name">Your name</span> *
         <input id="ordName" type="text" autocomplete="name" data-i18n-ph="namePh" placeholder="e.g. Fadi">
@@ -172,7 +181,16 @@
   </div>
 </aside>
 
-<script src="config.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<div class="owner-backdrop" id="ownerBackdrop" hidden></div>
+<aside class="owner-panel" id="ownerPanel" hidden aria-label="Owner panel">
+  <div class="drawer-head">
+    <h2 id="ownerTitle">🔐 Owner panel</h2>
+    <button type="button" id="ownerClose" class="drawer-close" aria-label="Close">✕</button>
+  </div>
+  <div class="drawer-body" id="ownerBody"></div>
+</aside>
+
+<script src="config.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
