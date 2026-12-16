@@ -565,24 +565,54 @@
       send: "Send changes to Fadi", exportBtn: "Export config", reset: "Reset all overrides",
       lock: "Lock panel", price: "Price", available: "Available", popular: "Popular",
       search: "Search items…", copied: "Copied ✓",
-      note: "Static site: edits apply on this device/browser only, not for all customers. Use “Send changes to Fadi” or “Export config” so Fadi applies them permanently in config.js.",
-      noChanges: "No changes vs config.js yet.", changes: "Owner changes — Kumda Kahve" },
+      note: "Changes show on this phone right away. To publish them for all customers, send them to Fadi on WhatsApp with the green button below.",
+      noChanges: "No changes vs config.js yet.", changes: "Owner changes — Kumda Kahve",
+      intro: "Change prices or availability here — every change saves automatically on this phone.",
+      steps: "1) Find the item  ·  2) Change it  ·  3) Send the changes to Fadi on WhatsApp",
+      all: "All", pendingTitle: "Changes to send to Fadi", pendingCount: "{n} change(s) ready to send",
+      noPending: "No changes yet. Edit a price or a switch and it will appear here.",
+      sendWhats: "Send changes to Fadi on WhatsApp", copyChanges: "Copy changes",
+      orderingOpenLabel: "Ordering is OPEN", orderingClosedLabel: "Ordering is CLOSED",
+      soldOutLabel: "Sold out", clearSearch: "Clear search", noResults: "No item matches your search.",
+      autoSaved: "Saved automatically on this device ✓", sentNote: "WhatsApp opened — press Send there. Fadi will publish the changes for all customers.",
+      resetConfirm: "Remove all owner changes on this device?",
+    },
     ar: { title: "لوحة المالك", pass: "كلمة السر", unlock: "افتح", wrong: "كلمة السر غلط.",
       forgot: "نسيت كلمة السر؟", forgotMsg: "استعادة كلمة السر تتم بالتحقق عند فادي — تواصل مع فادي لإعادة تعيينها. ما فيه إعادة تعيين ذاتية.",
       ordering: "الطلب مفتوح", save: "احفظ التغييرات", saved: "انحفظ على هذا الجهاز ✓",
       send: "أرسل التغييرات لفادي", exportBtn: "تصدير الإعدادات", reset: "امسح كل التعديلات",
       lock: "اقفل اللوحة", price: "السعر", available: "متوفر", popular: "الأكثر طلبًا",
       search: "ابحث عن صنف…", copied: "تم النسخ ✓",
-      note: "موقع ثابت: التعديلات تطبق على هذا الجهاز/المتصفح فقط، مو لكل الزبائن. استخدم «أرسل التغييرات لفادي» أو «تصدير الإعدادات» عشان فادي يطبقها نهائيًا في config.js.",
-      noChanges: "ما فيه تغييرات عن config.js بعد.", changes: "تغييرات المالك — Kumda Kahve" },
+      note: "التغييرات تظهر على هذا الجوال فورًا. عشان تننشر لكل الزبائن، أرسلها لفادي واتساب بالزر الأخضر تحت.",
+      noChanges: "ما فيه تغييرات عن config.js بعد.", changes: "تغييرات المالك — Kumda Kahve",
+      intro: "غيّر الأسعار أو التوفر من هنا — كل تغيير ينحفظ تلقائيًا على هذا الجوال.",
+      steps: "١) ابحث عن الصنف  ·  ٢) عدّله  ·  ٣) أرسل التغييرات لفادي واتساب",
+      all: "الكل", pendingTitle: "التغييرات الجاهزة للإرسال لفادي", pendingCount: "{n} تغيير جاهز للإرسال",
+      noPending: "ما فيه تغييرات بعد. عدّل سعر أو مفتاح وبيظهر هنا.",
+      sendWhats: "أرسل التغييرات لفادي واتساب", copyChanges: "انسخ التغييرات",
+      orderingOpenLabel: "الطلب مفتوح", orderingClosedLabel: "الطلب مقفل",
+      soldOutLabel: "نفدت الكمية", clearSearch: "امسح البحث", noResults: "ما فيه صنف يطابق بحثك.",
+      autoSaved: "انحفظ تلقائيًا على هذا الجهاز ✓", sentNote: "انفتح واتساب — اضغط إرسال هناك. فادي بينشر التغييرات لكل الزبائن.",
+      resetConfirm: "تمسح كل تعديلات المالك على هذا الجهاز؟",
+    },
     tr: { title: "İşletme paneli", pass: "Şifre", unlock: "Aç", wrong: "Yanlış şifre.",
       forgot: "Şifrenizi mi unuttunuz?", forgotMsg: "Şifre kurtarma Fadi üzerinden doğrulanır — sıfırlamak için Fadi ile iletişime geçin.",
       ordering: "Sipariş açık", save: "Değişiklikleri kaydet", saved: "Bu cihazda kaydedildi ✓",
       send: "Değişiklikleri Fadi'ye gönder", exportBtn: "Yapılandırmayı dışa aktar", reset: "Tüm değişiklikleri sıfırla",
       lock: "Paneli kilitle", price: "Fiyat", available: "Mevcut", popular: "Popüler",
       search: "Ürün ara…", copied: "Kopyalandı ✓",
-      note: "Statik site: düzenlemeler yalnızca bu cihazda/tarayıcıda geçerlidir. Kalıcı olması için değişiklikleri Fadi'ye gönderin.",
-      noChanges: "Henüz değişiklik yok.", changes: "İşletme değişiklikleri — Kumda Kahve" }
+      note: "Değişiklikler bu telefonda hemen görünür. Tüm müşteriler için yayınlamak üzere aşağıdaki yeşil düğmeyle Fadi'ye WhatsApp ile gönderin.",
+      noChanges: "Henüz değişiklik yok.", changes: "İşletme değişiklikleri — Kumda Kahve",
+      intro: "Fiyatları veya durumu buradan değiştirin — her değişiklik bu telefonda otomatik kaydedilir.",
+      steps: "1) Ürünü bulun  ·  2) Değiştirin  ·  3) Değişiklikleri WhatsApp ile Fadi'ye gönderin",
+      all: "Tümü", pendingTitle: "Fadi'ye gönderilecek değişiklikler", pendingCount: "{n} değişiklik göndermeye hazır",
+      noPending: "Henüz değişiklik yok. Bir fiyat veya düğme değiştirin, burada görünür.",
+      sendWhats: "Değişiklikleri WhatsApp ile Fadi'ye gönder", copyChanges: "Değişiklikleri kopyala",
+      orderingOpenLabel: "Sipariş AÇIK", orderingClosedLabel: "Sipariş KAPALI",
+      soldOutLabel: "Tükendi", clearSearch: "Aramayı temizle", noResults: "Aramanızla eşleşen ürün yok.",
+      autoSaved: "Bu cihazda otomatik kaydedildi ✓", sentNote: "WhatsApp açıldı — orada Gönder'e basın. Fadi değişiklikleri tüm müşteriler için yayınlayacak.",
+      resetConfirm: "Bu cihazdaki tüm işletme değişiklikleri silinsin mi?",
+    }
   };
   function ot() { return OT[lang] || OT.en; }
   var ownerPanel = document.getElementById("ownerPanel");
@@ -640,16 +670,18 @@
     });
   }
 
+
+  var ownerCat = "all";
   function diffChanges() {
     var lines = [];
     C.items.forEach(function (i, idx) {
       if (effPrice(idx) !== i.price)
         lines.push("• " + i.en + " (" + i.tr + "): " + i.price + " → " + effPrice(idx));
-      if (effUnavailable(idx)) lines.push("• " + i.en + ": unavailable / sold out");
+      if (effUnavailable(idx)) lines.push("• " + i.en + " (" + i.tr + "): " + ot().soldOutLabel);
       if (effPopular(idx) !== !!i.popular)
-        lines.push("• " + i.en + ": popular " + (effPopular(idx) ? "ON" : "OFF"));
+        lines.push("• " + i.en + " (" + i.tr + "): ★ " + ot().popular + " " + (effPopular(idx) ? "ON" : "OFF"));
     });
-    if (!orderingOpen()) lines.push("• Ordering: CLOSED");
+    if (!orderingOpen()) lines.push("• " + ot().orderingClosedLabel);
     return lines;
   }
   function changesText() {
@@ -662,69 +694,178 @@
       "window.CAFE_OWNER_OVERRIDES = " + JSON.stringify(overrides, null, 2) + ";\n\n" +
       changesText() + "\n";
   }
+  function ownerSwitch(cls, idx, checked, label) {
+    return '<label class="owner-switch"><span class="owner-switch-label">' + esc(label) + "</span>" +
+      '<input type="checkbox" class="' + cls + '" data-idx="' + idx + '"' + (checked ? " checked" : "") + ">" +
+      '<span class="switch-ui" aria-hidden="true"></span></label>';
+  }
+  function updateOwnerPending() {
+    var lines = diffChanges();
+    var countEl = document.getElementById("ownerPendingCount");
+    var listEl = document.getElementById("ownerPendingList");
+    var sendBtn = document.getElementById("ownerSend");
+    if (countEl) countEl.textContent = lines.length
+      ? ot().pendingCount.replace("{n}", lines.length) : ot().noPending;
+    if (listEl) listEl.innerHTML = lines.map(function (l) {
+      return "<li>" + esc(l.replace(/^• /, "")) + "</li>";
+    }).join("");
+    if (sendBtn) sendBtn.disabled = !lines.length;
+    var ordLabel = document.getElementById("ownerOrderingLabel");
+    if (ordLabel) ordLabel.textContent = orderingOpen() ? ot().orderingOpenLabel : ot().orderingClosedLabel;
+  }
+  function ownerApply() {
+    saveOverrides();
+    Object.keys(cart).forEach(function (k) { if (effUnavailable(k)) delete cart[k]; });
+    saveCart();
+    render();
+    updateOwnerPending();
+    var saved = document.getElementById("ownerAutoSaved");
+    if (saved) { saved.hidden = false; }
+  }
+  function ownerFilter() {
+    var input = document.getElementById("ownerSearch");
+    var q = normText(input ? input.value : "");
+    var clear = document.getElementById("ownerSearchClear");
+    if (clear) clear.hidden = !q;
+    var anyVisible = false;
+    document.querySelectorAll("[data-owner-row]").forEach(function (row) {
+      var show = q ? row.dataset.search.indexOf(q) >= 0
+        : (ownerCat === "all" || row.dataset.cat === ownerCat);
+      row.hidden = !show;
+      if (show) anyVisible = true;
+    });
+    document.querySelectorAll("[data-owner-cat-head]").forEach(function (head) {
+      var cat = head.dataset.ownerCatHead;
+      var any = false;
+      document.querySelectorAll('[data-owner-row][data-cat="' + cat + '"]').forEach(function (row) {
+        if (!row.hidden) any = true;
+      });
+      head.hidden = !any;
+    });
+    var none = document.getElementById("ownerNoResults");
+    if (none) none.hidden = anyVisible;
+  }
 
   function renderOwnerPanel(msg) {
-    var rows = C.items.map(function (i, idx) {
-      var cat = C.categories.filter(function (c) { return c.id === i.cat; })[0] || {};
-      return '<div class="owner-row" data-owner-row="' + idx + '" data-search="' +
-        esc(normText(i.en + " " + i.tr + " " + (cat.en || ""))) + '">' +
-        '<div class="owner-row-name">' + esc(i.en) +
-        '<span>' + esc(i.tr) + " · " + esc(cat.en || "") + "</span></div>" +
-        '<label class="owner-price-label">' + esc(ot().price) +
-        '<input class="owner-price" data-idx="' + idx + '" type="text" value="' + esc(effPrice(idx)) + '"></label>' +
-        '<label class="owner-check"><input type="checkbox" class="owner-avail" data-idx="' + idx + '"' +
-        (effUnavailable(idx) ? "" : " checked") + "> " + esc(ot().available) + "</label>" +
-        '<label class="owner-check"><input type="checkbox" class="owner-pop" data-idx="' + idx + '"' +
-        (effPopular(idx) ? " checked" : "") + "> ★ " + esc(ot().popular) + "</label></div>";
+    var chips = '<button type="button" class="owner-chip' + (ownerCat === "all" ? " active" : "") +
+      '" data-owner-chip="all">' + esc(ot().all) + "</button>" +
+      C.categories.map(function (c) {
+        return '<button type="button" class="owner-chip' + (ownerCat === c.id ? " active" : "") +
+          '" data-owner-chip="' + c.id + '">' + c.icon + " " + esc(c[lang] || c.en) + "</button>";
+      }).join("");
+    var groups = C.categories.map(function (c) {
+      var rows = C.items.map(function (i, idx) { return { i: i, idx: idx }; })
+        .filter(function (x) { return x.i.cat === c.id; })
+        .map(function (x) {
+          var i = x.i, idx = x.idx;
+          var hay = [i.tr, i.en, i.ar, i.el, i.ru, i.dtr, i.den, i.dar, i.del, i.dru,
+            c.tr, c.en, c.ar, c.el, c.ru].map(normText).join(" | ");
+          var name = i[lang] || i.en;
+          return '<div class="owner-row' + (effUnavailable(idx) ? " owner-row-off" : "") +
+            '" data-owner-row="' + idx + '" data-cat="' + c.id + '" data-search="' + esc(hay) + '">' +
+            '<div class="owner-row-name">' + esc(name) +
+            '<span>' + esc(i.tr) + (lang !== "en" ? " · " + esc(i.en) : "") + "</span></div>" +
+            '<label class="owner-price-label">' + esc(ot().price) +
+            '<input class="owner-price" data-idx="' + idx + '" type="text" inputmode="decimal" value="' +
+            esc(effPrice(idx)) + '"></label>' +
+            '<div class="owner-switches">' +
+            ownerSwitch("owner-avail", idx, !effUnavailable(idx), ot().available) +
+            ownerSwitch("owner-pop", idx, effPopular(idx), "★ " + ot().popular) +
+            "</div></div>";
+        }).join("");
+      return '<h3 class="owner-cat-head" data-owner-cat-head="' + c.id + '">' + c.icon + " " +
+        esc(c[lang] || c.en) + "</h3>" + rows;
     }).join("");
     ownerBody.innerHTML =
-      '<p class="owner-note">' + esc(OT.ar.note) + "<br>" + esc(OT.en.note) + "</p>" +
+      '<div class="owner-intro"><p class="owner-intro-big">' + esc(ot().intro) + "</p>" +
+      '<p class="owner-steps">' + esc(ot().steps) + "</p>" +
+      '<p class="owner-note">' + esc(ot().note) + "</p></div>" +
       (msg ? '<p class="owner-saved">' + esc(msg) + "</p>" : "") +
-      '<label class="owner-ordering"><input type="checkbox" id="ownerOrdering"' +
-      (orderingOpen() ? " checked" : "") + "> " + esc(ot().ordering) + "</label>" +
-      '<div class="search-wrap owner-search"><span class="search-icon" aria-hidden="true">🔍</span>' +
-      '<input id="ownerSearch" type="search" placeholder="' + esc(ot().search) + '"></div>' +
-      '<div class="owner-list">' + rows + "</div>" +
+      '<p class="owner-saved" id="ownerAutoSaved" hidden>' + esc(ot().autoSaved) + "</p>" +
+      '<label class="owner-ordering"><span id="ownerOrderingLabel">' +
+      esc(orderingOpen() ? ot().orderingOpenLabel : ot().orderingClosedLabel) + "</span>" +
+      '<input type="checkbox" id="ownerOrdering"' + (orderingOpen() ? " checked" : "") + ">" +
+      '<span class="switch-ui switch-big" aria-hidden="true"></span></label>' +
+      '<div class="owner-tools"><div class="search-wrap owner-search">' +
+      '<span class="search-icon" aria-hidden="true">🔍</span>' +
+      '<input id="ownerSearch" type="search" placeholder="' + esc(ot().search) + '">' +
+      '<button type="button" id="ownerSearchClear" class="search-clear" hidden aria-label="' +
+      esc(ot().clearSearch) + '">✕</button></div>' +
+      '<div class="owner-chips">' + chips + "</div></div>" +
+      '<div class="owner-list">' + groups +
+      '<p class="owner-none" id="ownerNoResults" hidden>🔍 ' + esc(ot().noResults) + "</p></div>" +
+      '<section class="owner-pending"><h3>' + esc(ot().pendingTitle) + "</h3>" +
+      '<p id="ownerPendingCount"></p><ul id="ownerPendingList"></ul></section>' +
       '<div class="owner-actions">' +
-      '<button type="button" class="btn btn-primary btn-block" id="ownerSave">' + esc(ot().save) + "</button>" +
-      '<button type="button" class="btn btn-wa btn-block" id="ownerSend">💬 ' + esc(ot().send) + "</button>" +
+      '<button type="button" class="btn btn-glass btn-glass-dark btn-block" id="ownerCopy">📋 ' + esc(ot().copyChanges) + "</button>" +
       '<button type="button" class="btn btn-glass btn-glass-dark btn-block" id="ownerExport">⬇️ ' + esc(ot().exportBtn) + "</button>" +
-      '<button type="button" class="btn btn-glass btn-glass-dark btn-block" id="ownerReset">' + esc(ot().reset) + "</button>" +
-      '<button type="button" class="owner-forgot" id="ownerLock">🔒 ' + esc(ot().lock) + "</button></div>";
+      '<button type="button" class="btn btn-glass btn-glass-dark btn-block" id="ownerReset">↩️ ' + esc(ot().reset) + "</button>" +
+      '<button type="button" class="owner-forgot" id="ownerLock">🔒 ' + esc(ot().lock) + "</button></div>" +
+      '<div class="owner-sendbar"><button type="button" class="btn btn-wa btn-block owner-send-btn" id="ownerSend">💬 ' +
+      esc(ot().sendWhats) + "</button></div>";
 
-    document.getElementById("ownerSearch").addEventListener("input", function () {
-      var q = normText(this.value);
-      document.querySelectorAll("[data-owner-row]").forEach(function (row) {
-        row.hidden = !!q && row.dataset.search.indexOf(q) < 0;
+    document.getElementById("ownerSearch").addEventListener("input", ownerFilter);
+    document.getElementById("ownerSearchClear").addEventListener("click", function () {
+      document.getElementById("ownerSearch").value = "";
+      ownerFilter();
+      document.getElementById("ownerSearch").focus();
+    });
+    document.querySelectorAll("[data-owner-chip]").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        ownerCat = chip.dataset.ownerChip;
+        document.querySelectorAll("[data-owner-chip]").forEach(function (ch) {
+          ch.classList.toggle("active", ch === chip);
+        });
+        ownerFilter();
       });
     });
-    document.getElementById("ownerSave").addEventListener("click", function () {
-      var next = { prices: {}, unavailable: {}, popular: {},
-        orderingOpen: document.getElementById("ownerOrdering").checked };
-      document.querySelectorAll(".owner-price").forEach(function (inp) {
+    document.getElementById("ownerOrdering").addEventListener("change", function () {
+      overrides.orderingOpen = this.checked;
+      ownerApply();
+    });
+    document.querySelectorAll(".owner-price").forEach(function (inp) {
+      inp.addEventListener("input", function () {
         var idx = inp.dataset.idx, v = inp.value.trim();
-        if (v && v !== C.items[idx].price) next.prices[idx] = v;
+        if (v && v !== C.items[idx].price) overrides.prices[idx] = v;
+        else delete overrides.prices[idx];
+        ownerApply();
       });
-      document.querySelectorAll(".owner-avail").forEach(function (inp) {
-        if (!inp.checked) next.unavailable[inp.dataset.idx] = true;
+      inp.addEventListener("blur", function () {
+        if (!inp.value.trim()) inp.value = effPrice(inp.dataset.idx);
       });
-      document.querySelectorAll(".owner-pop").forEach(function (inp) {
-        var idx = inp.dataset.idx;
-        if (inp.checked !== !!C.items[idx].popular) next.popular[idx] = inp.checked;
-      });
-      overrides = next;
-      saveOverrides();
-      Object.keys(cart).forEach(function (k) { if (effUnavailable(k)) delete cart[k]; });
-      saveCart();
-      render();
-      renderOwnerPanel(ot().saved);
     });
-    document.getElementById("ownerSend").addEventListener("click", function () {
+    document.querySelectorAll(".owner-avail").forEach(function (inp) {
+      inp.addEventListener("change", function () {
+        var idx = inp.dataset.idx;
+        if (inp.checked) delete overrides.unavailable[idx];
+        else overrides.unavailable[idx] = true;
+        var row = document.querySelector('[data-owner-row="' + idx + '"]');
+        if (row) row.classList.toggle("owner-row-off", !inp.checked);
+        ownerApply();
+      });
+    });
+    document.querySelectorAll(".owner-pop").forEach(function (inp) {
+      inp.addEventListener("change", function () {
+        var idx = inp.dataset.idx;
+        if (inp.checked === !!C.items[idx].popular) delete overrides.popular[idx];
+        else overrides.popular[idx] = inp.checked;
+        ownerApply();
+      });
+    });
+    function sendChanges() {
       var text = changesText();
       var num = String(C.fadiWhatsApp || "").replace(/\D/g, "");
       if (num) {
         window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(text), "_blank");
+        renderOwnerPanel(ot().sentNote);
       } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { renderOwnerPanel(ot().copied); });
+      } else { fallbackCopy(text); renderOwnerPanel(ot().copied); }
+    }
+    document.getElementById("ownerSend").addEventListener("click", sendChanges);
+    document.getElementById("ownerCopy").addEventListener("click", function () {
+      var text = changesText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () { renderOwnerPanel(ot().copied); });
       } else { fallbackCopy(text); renderOwnerPanel(ot().copied); }
     });
@@ -743,6 +884,7 @@
       renderOwnerPanel(ot().copied);
     });
     document.getElementById("ownerReset").addEventListener("click", function () {
+      if (!window.confirm(ot().resetConfirm)) return;
       overrides = { prices: {}, unavailable: {}, popular: {}, orderingOpen: true };
       saveOverrides(); render(); renderOwnerPanel(ot().saved);
     });
@@ -750,6 +892,8 @@
       try { sessionStorage.removeItem("kumda_owner_unlocked"); } catch (e) {}
       renderOwnerGate();
     });
+    ownerFilter();
+    updateOwnerPending();
   }
 
   // Hidden entry: 5 taps or long-press on footer logo / tiny dot, or ?owner

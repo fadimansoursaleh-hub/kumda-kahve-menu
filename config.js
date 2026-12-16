@@ -26,7 +26,7 @@ window.CAFE_CONFIG = {
   // Owner panel (hidden): SHA-256 hash only, never the password itself.
   // Default demo password is documented in README — Fadi must change it.
   ownerPasswordHash: "db890f779b65991bb797ca740b931471aca19a8f6fa0fff8fa49425574c1e99b",
-  fadiWhatsApp: "", // Fadi: put your WhatsApp digits here for owner "send changes"
+  fadiWhatsApp: "905338746533", // Fadi WhatsApp (+90 533 874 65 33) — owner changes are sent here
 
   // ---- MENU -------------------------------------------------
   categories: [

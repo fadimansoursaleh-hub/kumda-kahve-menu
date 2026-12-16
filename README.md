@@ -73,9 +73,11 @@ before printing it for tables.
   Kakule, Ottoman Dibek, Iced Latte, Strawberry Frozen, Lemonade.
 - **Hidden owner panel:** open by 5 taps or long-press on the footer logo
   (or the tiny footer dot), or add `?owner` to the URL. Nothing is visible to
-  normal customers. Password-protected (see below). The owner can edit any
+  normal customers. Password-protected (see below). The owner can search/filter by category, edit any
   price, mark items unavailable/sold-out temporarily, toggle popular flags,
   and open/close ordering (checkout disabled with a localized message).
+  Changes auto-save on that device, are listed as pending changes, and the
+  sticky green button sends them to Fadi on WhatsApp to publish for everyone.
 
 ### Owner password — Fadi, change this
 - **Default demo password: `kumda2026`** — change it before handing over.
@@ -90,8 +92,9 @@ before printing it for tables.
 This is a static site with no backend. Owner edits are saved in that
 device/browser's localStorage only — they do **not** reach other customers'
 phones. The panel therefore includes **"Send changes to Fadi"** (WhatsApp
-message listing every change; set `fadiWhatsApp` in config.js to Fadi's
-number — until then it copies the message) and **"Export config"**
+message listing every change; `fadiWhatsApp` in config.js is set to Fadi's WhatsApp
+(+90 533 874 65 33), so it opens wa.me with the change list prefilled;
+"Copy changes" remains as a fallback) and **"Export config"**
 (downloads/copies an overrides snippet). Fadi then applies the changes
 permanently in config.js and republishes. A real multi-device owner panel
 would need a backend/database.
