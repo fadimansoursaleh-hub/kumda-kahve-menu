@@ -8,21 +8,21 @@
       reviews: "reviews", call: "Call", directions: "Directions",
       openNow: "Open now · until 00:30", closedNow: "Closed · opens 08:00",
       visit: "Visit us", hours: "Open daily", popular: "Popular",
-      demo: "Demo menu — prices are samples, to be confirmed with the café."
+      priceNote: "Prices from the café's menu photos — may change; please confirm in café."
     },
     tr: {
       tagline: "Kızgın kumda, yavaş yavaş pişen Türk kahvesi",
       reviews: "yorum", call: "Ara", directions: "Yol Tarifi",
       openNow: "Şu an açık · 00:30'a kadar", closedNow: "Kapalı · 08:00'de açılır",
       visit: "Bizi ziyaret edin", hours: "Her gün açık", popular: "Popüler",
-      demo: "Demo menü — fiyatlar örnektir, kafe ile teyit edilecektir."
+      priceNote: "Fiyatlar kafenin menü fotoğraflarındandır — değişebilir; lütfen kafede teyit edin."
     },
     ar: {
       tagline: "قهوة تركية تُحضّر ببطء على رمل ساخن",
       reviews: "تقييم", call: "اتصال", directions: "الاتجاهات",
       openNow: "مفتوح الآن · حتى 00:30", closedNow: "مغلق · يفتح 08:00",
       visit: "زورونا", hours: "مفتوح يوميًا", popular: "الأكثر طلبًا",
-      demo: "منيو تجريبي — الأسعار أمثلة، وسيتم تأكيدها مع الكافيه."
+      priceNote: "الأسعار من صور منيو الكافيه — قد تتغير؛ يُرجى التأكد في الكافيه."
     }
   };
 
@@ -70,8 +70,8 @@
 
     // Demo note
     var note = document.getElementById("demoNote");
-    note.hidden = !C.demoNote;
-    note.textContent = "⚠️ " + t.demo;
+    note.hidden = !C.priceNote;
+    note.textContent = t.priceNote;
 
     // Chips
     document.getElementById("chips").innerHTML = C.categories.map(function (c) {
@@ -86,7 +86,7 @@
         var trName = lang !== "tr" ? '<div class="item-tr">' + esc(i.tr) + "</div>" : "";
         return '<article class="item"><div class="item-top"><div>' +
           '<div class="item-name">' + esc(name) + "</div>" + trName + "</div>" +
-          '<div class="price">' + C.currency + esc(i.price) + "</div></div>" +
+          '<div class="price">' + esc(i.price) + "</div></div>" +
           (desc ? '<p class="item-desc">' + esc(desc) + "</p>" : "") +
           (i.popular ? '<span class="badge">★ ' + esc(t.popular) + "</span>" : "") +
           "</article>";
